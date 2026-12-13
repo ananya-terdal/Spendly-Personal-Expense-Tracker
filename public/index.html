@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spendly | Expense Tracker</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="logo">₹</span><div><b>Spendly</b><small>PERSONAL FINANCE TRACKER</small></div></div><span class="tag">MongoDB-powered DBMS project</span></header>
+  <main class="wrap">
+    <section class="intro"><div><p class="eyebrow">TAKE CONTROL OF YOUR MONEY</p><h1>Your money,<br><em>in clear view.</em></h1><p class="sub">Track income, manage expenses and understand your spending.</p></div><div class="intro-icon">↗</div></section>
+    <section class="cards">
+      <article class="stat"><span>Total Income</span><strong id="income">₹0.00</strong><small>Money received</small></article>
+      <article class="stat"><span>Total Expenses</span><strong id="expense">₹0.00</strong><small>Money spent</small></article>
+      <article class="stat balance"><span>Available Balance</span><strong id="balance">₹0.00</strong><small>Income minus expenses</small></article>
+    </section>
+    <section class="grid">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">NEW ENTRY</p><h2 id="formHeading">Add a transaction</h2></div><span class="plus">＋</span></div>
+        <form id="transactionForm">
+          <input type="hidden" id="editId">
+          <label>Description<input id="title" required placeholder="e.g. Lunch, Monthly salary"></label>
+          <div class="two">
+            <label>Amount (₹)<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+            <label>Type<select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+          </div>
+          <div class="two">
+            <label>Category<select id="category" required></select></label>
+            <label>Date<input id="date" type="date" required></label>
+          </div>
+          <label>Note (optional)<input id="note" placeholder="Add a short note"></label>
+          <div class="form-actions"><button class="primary" type="submit" id="submitBtn">Save transaction</button><button class="secondary hidden" type="button" id="cancelEdit">Cancel</button></div>
+          <p id="message" class="message"></p>
+        </form>
+      </article>
+      <article class="panel analytics">
+        <div class="panel-head"><div><p class="eyebrow">YOUR SPENDING</p><h2>Expense by category</h2></div></div>
+        <div id="categoryBreakdown" class="breakdown"><p class="empty">Add expenses to see your breakdown.</p></div>
+        <div class="monthly"><h3>Monthly expense summary</h3><div id="monthlyBreakdown" class="month-list"><p class="empty">No monthly data yet.</p></div></div>
+      </article>
+    </section>
+    <section class="panel history">
+      <div class="panel-head history-head"><div><p class="eyebrow">RECORDS</p><h2>Transaction history</h2></div>
+        <div class="filters"><select id="filterType"><option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option></select><select id="filterCategory"><option value="">All categories</option></select></div>
+      </div>
+      <div class="table-scroll"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th>AMOUNT</th><th>ACTIONS</th></tr></thead><tbody id="transactionRows"><tr><td colspan="6" class="empty">No transactions yet. Add your first entry above.</td></tr></tbody></table></div>
+    </section>
+    <footer>Built as a DBMS mini project using Node.js, Express and MongoDB.</footer>
+  </main>
+  <script src="app.js"></script>
+</body></html>
